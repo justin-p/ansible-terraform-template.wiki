@@ -49,7 +49,7 @@ ansible-vault edit ansible/defaults/secrets.yml
 
 For more information about ansible-vault [click here](https://docs.ansible.com/ansible/latest/user_guide/vault.html#using-encrypted-variables-and-files).
 
-### Your extra tasks
+### Your custom tasks
 
 If you require additional tasks to be ran after initial configuration you can add those directly into `ansible/main.yml` or split them out to separate tasks files such as `ansible/tasks/main.yml`.
 
