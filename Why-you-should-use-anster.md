@@ -1,4 +1,4 @@
-## Why
+## Why you should use anster 
 
 You might ask "Why would I want to use `anster`, I could just use a null_resource/provisioner in Terraform to provision my hosts?", and you would be right. But I personally think that wrapping Ansible around Terraform (instead of Terraform around Ansible, or Terraform that calls inline commands/bash scripts) gives you more options, ease of use and flexibility. 
 
