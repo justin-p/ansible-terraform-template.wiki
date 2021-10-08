@@ -1,5 +1,4 @@
-
-### Ansible
+## Ansible
 
 Copy the example `template_info.example.yml` file and edit the information as you see fit.
 
@@ -27,7 +26,7 @@ Other additional tags are:
 
 **NOTE:** The template is smart enough to know if you made changes to the infrastructure variable (`host_list`). It only keeps VMs on cloud providers that are *currently* configured in the `host_list` variable. VMs that are no longer listed in the `host_list` variable are automatically destroyed and new ones will automatically be created. It will however *not* configure the new servers with the bootstrap playbook if you did not supply the `create` or the `bootstrap` tag on the `ansible-playbook` command.
 
-#### Ansible Vault (Optional)
+### Ansible Vault (Optional)
 
 To avoid having clear text API tokens linger on disk you can encrypt the `ansible/defaults/secrets.yml` with `ansible-vault`. The following example will allow you to setup a passphrase before you are able to use `ansible/defaults/secrets.yml`.
 
@@ -50,7 +49,7 @@ ansible-vault edit ansible/defaults/secrets.yml
 
 For more information about ansible-vault [click here](https://docs.ansible.com/ansible/latest/user_guide/vault.html#using-encrypted-variables-and-files).
 
-#### Your extra tasks
+### Your extra tasks
 
 If you require additional tasks to be ran after initial configuration you can add those directly into `ansible/main.yml` or split them out to separate tasks files such as `ansible/tasks/main.yml`.
 
@@ -60,7 +59,7 @@ If your tasks require additional roles you can have them be automatically instal
 
 If you want to setup variables for your tasks add these to the `ansible/defaults/main.yml` file.
 
-#### Setting up the host_list
+### Setting up the host_list
 
 By setting up a `host_list` variable in the `template_info.yml`-file you can define the following things:
 
@@ -69,7 +68,7 @@ By setting up a `host_list` variable in the `template_info.yml`-file you can def
 - Where the host should be deployed.
 - To what ansible inventory group the host should be added.
 
-##### Example 1
+#### Example 1
 
 The example below defines one host on digitalocean. In this case we want to deploy a simple webserver.
 
@@ -131,7 +130,7 @@ Thus in the ansible code we define a play against the ansible `web` group to con
 
 **NOTE:** the `when`-statement is added to ensure the template tags work 'as expected'. If you do not add the `when`-statement the `Configure our webhosts` task will run when you supply these tags. A different solution is to replace the `always`-tag on the `Configure our webhosts` task and supply that tag on each run, for example `ansible-playbook --tags=your_custom_tag`.
 
-##### Example 2
+#### Example 2
 
 The example below defines two hosts on digitalocean. We decided that one webserver was not enough, so we added a second one.
 
@@ -191,7 +190,7 @@ Since both hosts are added to the web group in our inventory we don't need to up
         - "'print_inventory' not in ansible_run_tags"
 ```
 
-##### Example 3
+#### Example 3
 
 The example below defines three hosts on digitalocean. We decided that one our website needed a database, and thus a database server, so we defined a third server in our `host_list`. Since we expect our DB to use more resources we changed set its size to `s-2vcpu-4g`. We also moved the webhost `web01` to a other digitalocean datacenter.
 
@@ -274,7 +273,7 @@ In the ansible code we would define a additional play against the ansible `db` g
         - "'print_inventory' not in ansible_run_tags"
 ```
 
-##### Example 4
+#### Example 4
 
 The example below defines five hosts split on two different cloud providers. Our previous stack on digitalocean and two additional mail servers on hetzner.
 Here we also set more options on our VMs, such as hostnames, PTR, regions and images.
@@ -412,7 +411,7 @@ In the ansible code we define a additional play against the the ansible `mail` g
         - "'print_inventory' not in ansible_run_tags"
  ```
 
-### Terraform (optional)
+## Terraform (optional)
 
 If you want to work on the terraform code itself outside of ansible, you want to setup the `terraform.tfvars`-file. You can deploy this file with the following `ansible-playbook` command:
 
